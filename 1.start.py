@@ -11,7 +11,8 @@ st.title("YOLOE Open-Vocabulary Live Stream")
 def load_base_model(model_path: str):
     return YOLOE(model_path)
 
-model = load_base_model("yoloe-11s-det.pt")
+model = load_base_model("yoloe-11s-seg.pt")
+
 
 st.sidebar.header("Stream & Detection Settings")
 base_url = st.sidebar.text_input(
