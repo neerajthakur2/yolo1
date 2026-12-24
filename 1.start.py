@@ -5,14 +5,14 @@ import streamlit as st
 from ultralytics import YOLOE
 
 st.set_page_config(page_title="YOLOE Live Stream", layout="wide")
-st.title("YOLOE Open-Vocabulary Live Stream")
+st.title("YOLOE Prompt-Free Live Stream")
 
 @st.cache_resource
-def load_base_model(model_path: str):
+def load_model(model_path: str):
     return YOLOE(model_path)
 
-model = load_base_model("yoloe-11s-seg.pt")
-
+# Prompt-free model: detects 4,500+ classes (including fans) without loading 572MB MobileCLIP
+model = load_model("yoloe-11s-seg-pf.pt")
 
 st.sidebar.header("Stream & Detection Settings")
 base_url = st.sidebar.text_input(
@@ -20,20 +20,11 @@ base_url = st.sidebar.text_input(
     value="https://trycloudflare.com"
 ).rstrip("/")
 
-custom_classes_input = st.sidebar.text_input(
-    "Objects to Detect (comma-separated)",
-    value="ceiling fan, fan, person, chair"
-)
-
-target_classes = [c.strip() for c in custom_classes_input.split(",") if c.strip()]
-if target_classes:
-    model.set_classes(target_classes, model.get_text_pe(target_classes))
-
 conf_threshold = st.sidebar.slider(
     "Confidence Threshold",
     min_value=0.05,
     max_value=1.00,
-    value=0.20,
+    value=0.25,
     step=0.05
 )
 
@@ -53,7 +44,7 @@ if run_stream:
                 continue
 
             results = model(frame, conf=conf_threshold, verbose=False)
-            annotated_frame = results[0].plot()
+            annotated_frame = results[0].plot(masks=False)
 
             rgb_frame = cv2.cvtColor(annotated_frame, cv2.COLOR_BGR2RGB)
             frame_placeholder.image(rgb_frame, channels="RGB", width="stretch")
