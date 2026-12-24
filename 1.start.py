@@ -1,13 +1,3 @@
-# 1. Update requirements.txt with OpenAI's CLIP repository
-[System.IO.File]::WriteAllLines("$PWD\requirements.txt", @(
-    "streamlit",
-    "opencv-python-headless",
-    "ultralytics",
-    "git+https://github.com"
-))
-
-# 2. Update 1.start.py with YOLOWorld and width="stretch"
-@'
 import urllib.request
 import cv2
 import numpy as np
@@ -64,4 +54,3 @@ if run_stream:
         st.error(f"Could not fetch frame from `{shot_url}`.\n\n**Error details:** `{e}`")
 else:
     st.info("Check **Start Live Feed** in the sidebar to begin streaming.")
-
