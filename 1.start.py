@@ -16,7 +16,7 @@ model = load_model("yolo11n.pt")
 st.sidebar.header("Stream Settings")
 stream_url = st.sidebar.text_input(
     "IP Webcam URL", 
-    value="http://192.168.1.78:8080/video"
+    value="https://trycloudflare.com"
 )
 conf_threshold = st.sidebar.slider(
     "Confidence Threshold", 
@@ -36,7 +36,7 @@ if run_stream:
     cap = cv2.VideoCapture(stream_url)
     
     if not cap.isOpened():
-        st.error(f"Could not open video stream at `{stream_url}`. Make sure the IP Webcam server is running and both devices are on the same Wi-Fi.")
+        st.error(f"Could not open video stream at `{stream_url}`. Make sure the IP Webcam server and Cloudflare Tunnel are running.")
     else:
         try:
             while run_stream:
