@@ -2,7 +2,8 @@ import urllib.request
 import cv2
 import numpy as np
 import streamlit as st
-from ultralytics import YOLO
+from ultralytics import YOLO, YOLOWorld
+
 
 st.set_page_config(page_title="YOLO11 Live Stream", layout="wide")
 st.title("YOLO11 Android IP Webcam Stream")
