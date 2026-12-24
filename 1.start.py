@@ -2,29 +2,39 @@ import urllib.request
 import cv2
 import numpy as np
 import streamlit as st
-from ultralytics import YOLOE
+from ultralytics import YOLOWorld
 
-st.set_page_config(page_title="YOLOE Live Stream", layout="wide")
-st.title("YOLOE Prompt-Free Live Stream")
+st.set_page_config(page_title="YOLO-World Live Stream", layout="wide")
+st.title("YOLO-World Android IP Webcam Stream")
 
 @st.cache_resource
-def load_model(model_path: str):
-    return YOLOE(model_path)
+def load_base_model(model_path: str):
+    return YOLOWorld(model_path)
 
-# Prompt-free model: detects 4,500+ classes (including fans) without loading 572MB MobileCLIP
-model = load_model("yoloe-11s-seg-pf.pt")
+model = load_base_model("yolov8s-worldv2.pt")
 
+# Sidebar settings
 st.sidebar.header("Stream & Detection Settings")
 base_url = st.sidebar.text_input(
     "IP Webcam Base URL",
     value="https://trycloudflare.com"
 ).rstrip("/")
 
+custom_classes_input = st.sidebar.text_input(
+    "Objects to Detect (comma-separated)",
+    value="ceiling fan, fan, electric fan, person, chair"
+)
+
+# Update model classes dynamically when text input changes
+target_classes = [c.strip() for c in custom_classes_input.split(",") if c.strip()]
+if target_classes:
+    model.set_classes(target_classes)
+
 conf_threshold = st.sidebar.slider(
     "Confidence Threshold",
     min_value=0.05,
     max_value=1.00,
-    value=0.25,
+    value=0.15,
     step=0.05
 )
 
@@ -44,7 +54,7 @@ if run_stream:
                 continue
 
             results = model(frame, conf=conf_threshold, verbose=False)
-            annotated_frame = results[0].plot(masks=False)
+            annotated_frame = results[0].plot()
 
             rgb_frame = cv2.cvtColor(annotated_frame, cv2.COLOR_BGR2RGB)
             frame_placeholder.image(rgb_frame, channels="RGB", width="stretch")
