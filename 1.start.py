@@ -2,30 +2,37 @@ import urllib.request
 import cv2
 import numpy as np
 import streamlit as st
-from ultralytics import YOLOWorld
+from ultralytics import YOLOE
 
-st.set_page_config(page_title="YOLO-World Live Stream", layout="wide")
-st.title("YOLO-World Android IP Webcam Stream")
+st.set_page_config(page_title="YOLOE Live Stream", layout="wide")
+st.title("YOLOE Open-Vocabulary Live Stream")
 
 @st.cache_resource
-def load_model(model_path: str):
-    model = YOLOWorld(model_path)
-    model.set_classes(["ceiling fan", "person", "chair", "table", "cell phone"])
-    return model
+def load_base_model(model_path: str):
+    return YOLOE(model_path)
 
-model = load_model("yolov8s-worldv2.pt")
+model = load_base_model("yoloe-11s-det.pt")
 
-st.sidebar.header("Stream Settings")
+st.sidebar.header("Stream & Detection Settings")
 base_url = st.sidebar.text_input(
     "IP Webcam Base URL",
-    value="https://burns-thunder-girls-panel.trycloudflare.com/"
+    value="https://trycloudflare.com"
 ).rstrip("/")
+
+custom_classes_input = st.sidebar.text_input(
+    "Objects to Detect (comma-separated)",
+    value="ceiling fan, fan, person, chair"
+)
+
+target_classes = [c.strip() for c in custom_classes_input.split(",") if c.strip()]
+if target_classes:
+    model.set_classes(target_classes, model.get_text_pe(target_classes))
 
 conf_threshold = st.sidebar.slider(
     "Confidence Threshold",
-    min_value=0.10,
+    min_value=0.05,
     max_value=1.00,
-    value=0.35,
+    value=0.20,
     step=0.05
 )
 
