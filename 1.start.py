@@ -8,33 +8,24 @@ st.set_page_config(page_title="YOLO-World Live Stream", layout="wide")
 st.title("YOLO-World Android IP Webcam Stream")
 
 @st.cache_resource
-def load_base_model(model_path: str):
-    return YOLOWorld(model_path)
+def load_model(model_path: str):
+    model = YOLOWorld(model_path)
+    model.set_classes(["ceiling fan", "person", "chair", "table", "cell phone"])
+    return model
 
-model = load_base_model("yolov8s-worldv2.pt")
+model = load_model("yolov8s-worldv2.pt")
 
-# Sidebar settings
-st.sidebar.header("Stream & Detection Settings")
+st.sidebar.header("Stream Settings")
 base_url = st.sidebar.text_input(
     "IP Webcam Base URL",
-    value="https://trycloudflare.com"
+    value="https://burns-thunder-girls-panel.trycloudflare.com/"
 ).rstrip("/")
-
-custom_classes_input = st.sidebar.text_input(
-    "Objects to Detect (comma-separated)",
-    value="ceiling fan, fan, electric fan, person, chair"
-)
-
-# Update model classes dynamically when text input changes
-target_classes = [c.strip() for c in custom_classes_input.split(",") if c.strip()]
-if target_classes:
-    model.set_classes(target_classes)
 
 conf_threshold = st.sidebar.slider(
     "Confidence Threshold",
-    min_value=0.05,
+    min_value=0.10,
     max_value=1.00,
-    value=0.15,
+    value=0.35,
     step=0.05
 )
 
