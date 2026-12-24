@@ -1,0 +1,8 @@
+venv/
+.venv/
+__pycache__/
+runs/
+*.pt
+*.onnx
+*.engine
+.env
