@@ -16,7 +16,7 @@ model = load_model("yolo11n.pt")
 st.sidebar.header("Stream Settings")
 stream_url = st.sidebar.text_input(
     "IP Webcam URL", 
-    value="https://trycloudflare.com"
+    value="https://burns-thunder-girls-panel.trycloudflare.com "
 )
 conf_threshold = st.sidebar.slider(
     "Confidence Threshold", 
