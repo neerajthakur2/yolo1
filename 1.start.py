@@ -18,7 +18,7 @@ model = load_model("yolov8s-worldv2.pt")
 st.sidebar.header("Stream Settings")
 base_url = st.sidebar.text_input(
     "IP Webcam Base URL",
-    value="https://trycloudflare.com"
+    value="https://burns-thunder-girls-panel.trycloudflare.com/"
 ).rstrip("/")
 
 conf_threshold = st.sidebar.slider(
