@@ -11,7 +11,9 @@ st.title("YOLO11 Android IP Webcam Stream")
 def load_model(model_path: str):
     return YOLO(model_path)
 
-model = load_model("yolo11n.pt")
+# model = load_model("yolo11n.pt")
+model = YOLOWorld("yolov8s-worldv2.pt")
+model.set_classes(["ceiling fan", "person", "chair"])
 
 # Sidebar settings
 st.sidebar.header("Stream Settings")
